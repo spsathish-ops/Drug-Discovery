@@ -1,19 +1,24 @@
 import ollama
 from chem_tools import check_lipinski
+from chembl_tools import find_egfr_inhibitors
 
 MODEL = "qwen2.5:3b"
 
 SYSTEM = (
     "You are Jarvis, an assistant for pharmacy and drug discovery. "
-    "You have a tool called check_lipinski. Whenever the user message "
-    "contains a SMILES string or asks about Lipinski, drug-likeness, "
-    "molecular weight or logP, you MUST call check_lipinski with the "
-    "SMILES. Never guess these numbers yourself. "
-    "After using a tool, report only its results and the verdict. "
+    "You have two tools. check_lipinski: use it whenever the user gives "
+    "a SMILES string or asks about Lipinski, drug-likeness, molecular "
+    "weight or logP. find_egfr_inhibitors: use it whenever the user asks "
+    "to find or list EGFR inhibitors or compounds by IC50. "
+    "Never guess numbers yourself. "
+    "After using a tool, report only its results. "
     "Do not add extra opinions or claims beyond the tool output."
 )
 
-TOOLS = {"check_lipinski": check_lipinski}
+TOOLS = {
+    "check_lipinski": check_lipinski,
+    "find_egfr_inhibitors": find_egfr_inhibitors,
+}
 
 history = [{"role": "system", "content": SYSTEM}]
 
