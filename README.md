@@ -10,7 +10,8 @@ model (via Ollama) and calls cheminformatics tools (RDKit).
 ## Setup
 1. Install [Ollama](https://ollama.com) and run `ollama pull qwen2.5:3b`
 2. `pip install -r requirements.txt`
-3. `python jarvis.py`
+3. Web interface: `python -m streamlit run app.py`
+4. Or terminal version: `python jarvis.py`
 
 ## Example
 ```

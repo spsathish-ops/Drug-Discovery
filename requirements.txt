@@ -1,2 +1,3 @@
 ollama
 rdkit
+chembl_webresource_client
