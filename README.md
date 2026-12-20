@@ -1,5 +1,5 @@
 # Jarvis: a local, open-source drug discovery assistant
-
+![Jarvis web interface](screenshot.png)
 A chat assistant that runs fully on your own computer using an open-source
 model (via Ollama) and calls cheminformatics tools (RDKit).
 
@@ -22,6 +22,14 @@ You: Is this EGFR inhibitor drug-like? COc1cc2ncnc(Nc3ccc(F)c(Cl)c3)c2cc1OCCCN1C
 - ChEMBL bioactivity lookup (EGFR inhibitors)
 - PubMed paper search
 - Simple web interface
+
+## Limitations
+- Jarvis uses a small 3B-parameter local model, which can make mistakes
+  when explaining results. The numbers from the tools (RDKit, ChEMBL)
+  are the reliable part.
+- Passing Lipinski's rule of 5 does not mean a compound is a good drug.
+- The ChEMBL lookup samples a limited number of records, so it is not
+  an exhaustive search.
 
 ## License
 MIT
