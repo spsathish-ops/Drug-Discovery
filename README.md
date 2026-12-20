@@ -12,6 +12,7 @@ model (via Ollama) and calls cheminformatics tools (RDKit).
   - Find potent inhibitors (by IC50) for any human protein target
   - Draw molecule structures
 - Streamlit web interface
+- Propose new EGFR - like molecules by fragment recombination
 
 ## Setup
 1. Install [Ollama](https://ollama.com) and run `ollama pull qwen2.5:3b`
